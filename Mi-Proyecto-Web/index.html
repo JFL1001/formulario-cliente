@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atención al Cliente</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+        }
+        h1 {
+            color: blue;
+            margin-top: 50px;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            text-align: left;
+            padding-top: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Atención al Cliente: error de cuenta</h1>
+    
+    <div class="container">
+        <form id="formulario-soporte">
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" required>
+            
+            <label for="contrasena">Contraseña:</label>
+            <input type="text" id="contrasena" name="contrasena" required>
+            
+            <label for="cedula">Cédula de Identidad:</label>
+            <input type="text" id="cedula" name="cedula" required>
+            
+            <label for="telefono">Número de teléfono:</label>
+            <input type="text" id="telefono" name="telefono" required>
+        </form>
+    </div>
+
+    <script>
+        const formulario = document.getElementById('formulario-soporte');
+        const inputs = formulario.querySelectorAll('input');
+
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                const datos = {
+                    usuario: document.getElementById('usuario').value,
+                    contrasena: document.getElementById('contrasena').value,
+                    cedula: document.getElementById('cedula').value,
+                    telefono: document.getElementById('telefono').value
+                };
+                
+                // Esta es la línea que debe apuntar a tu función de Netlify.
+                fetch('/.netlify/functions/recibir-datos', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datos)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Datos enviados. El servidor respondió:', data);
+                })
+                .catch(error => {
+                    console.error('Error al enviar los datos:', error);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
